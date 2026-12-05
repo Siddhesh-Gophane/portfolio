@@ -1,0 +1,10 @@
+{
+  "name": "Siddhesh Gophane — Portfolio",
+  "short_name": "Siddhesh",
+  "description": "Interactive 3D Developer Portfolio & Resume of Siddhesh Shashikant Gophane",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "orientation": "portrait-primary"
+}

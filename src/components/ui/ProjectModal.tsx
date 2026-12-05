@@ -24,7 +24,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
     <AnimatePresence>
       {project && (
         <div
-          className="no-print fixed inset-0 z-[90] flex items-center justify-center p-4"
+          className="no-print fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
@@ -38,15 +38,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+            initial={{ opacity: 0, y: 56, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 56, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="safe-bottom relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-b-0 border-white/15 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:rounded-2xl sm:border-b"
           >
+            {/* Mobile native sheet drag handle */}
+            <div className="flex justify-center pt-2.5 sm:hidden">
+              <div className="h-1 w-10 rounded-full bg-white/20" />
+            </div>
             <div
               className={cn(
-                'h-1 w-full',
+                'mt-2.5 h-1 w-full sm:mt-0',
                 project.accent === 'crimson'
                   ? 'bg-gradient-to-r from-[#EF4444] via-rose-400 to-[#38BDF8]'
                   : 'bg-gradient-to-r from-[#38BDF8] via-sky-300 to-[#EF4444]'

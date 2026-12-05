@@ -48,7 +48,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
     <AnimatePresence>
       {open && (
         <div
-          className="no-print fixed inset-0 z-[90] flex items-center justify-center p-4"
+          className="no-print fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="contact-modal-title"
@@ -62,14 +62,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+            initial={{ opacity: 0, y: 48, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 48, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="safe-bottom relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-b-0 border-white/15 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:rounded-2xl sm:border-b"
           >
+            {/* Mobile native sheet drag handle */}
+            <div className="flex justify-center pt-2.5 sm:hidden">
+              <div className="h-1 w-10 rounded-full bg-white/20" />
+            </div>
             {/* Top gradient hairline */}
-            <div className="h-1 w-full bg-gradient-to-r from-[#38BDF8] via-indigo-400 to-[#EF4444]" />
+            <div className="mt-2.5 h-1 w-full bg-gradient-to-r from-[#38BDF8] via-indigo-400 to-[#EF4444] sm:mt-0" />
 
             <div className="p-6 sm:p-7">
               <div className="flex items-start justify-between gap-4">

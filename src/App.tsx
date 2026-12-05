@@ -1,10 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import { MobileAppShell } from './components/mobile/MobileAppShell';
 import { EducationFooterSection } from './components/sections/EducationFooterSection';
-
-const SceneCanvas = lazy(() =>
-  import('./components/3d/SceneCanvas').then((mod) => ({ default: mod.SceneCanvas }))
-);
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
@@ -15,17 +12,26 @@ import { ProjectModal } from './components/ui/ProjectModal';
 import { ResumeModal } from './components/ui/ResumeModal';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { resumeData, type ProjectItem } from './data/resumeData';
+import { useIsMobile } from './hooks/useIsMobile';
 import { sceneState } from './utils/scrollStore';
 
+const SceneCanvas = lazy(() =>
+  import('./components/3d/SceneCanvas').then((mod) => ({ default: mod.SceneCanvas }))
+);
+
 const PortfolioContent: React.FC = () => {
+  const isMobile = useIsMobile();
   const lenisRef = useRef<Lenis | null>(null);
   const [activeSection, setActiveSection] = useState<string>('about');
   const [contactOpen, setContactOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  // Initialize Lenis smooth scrolling & synchronize with 3D sceneState
+  // Desktop-only Lenis smooth scroll synchronized with the 3D scene
+  // Mobile uses native touch momentum scroll inside the tabbed app shell
   useEffect(() => {
+    if (isMobile) return;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -50,19 +56,24 @@ const PortfolioContent: React.FC = () => {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isMobile]);
 
-  // Pause Lenis scrolling while any modal is open
+  // Pause scroll while any modal or bottom sheet is open
   useEffect(() => {
     const anyModalOpen = contactOpen || resumeOpen || selectedProject !== null;
     if (anyModalOpen) {
       lenisRef.current?.stop();
+      if (isMobile) document.body.style.overflow = 'hidden';
     } else {
       lenisRef.current?.start();
+      document.body.style.overflow = '';
     }
-  }, [contactOpen, resumeOpen, selectedProject]);
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [contactOpen, resumeOpen, selectedProject, isMobile]);
 
-  // Track pointer position globally so the 3D scene reacts smoothly even over foreground cards
+  // Track pointer position globally so the 3D scene reacts smoothly on desktop & touch taps
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
       sceneState.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -72,8 +83,10 @@ const PortfolioContent: React.FC = () => {
     return () => window.removeEventListener('pointermove', onPointerMove);
   }, []);
 
-  // Active section spy via IntersectionObserver
+  // Desktop active section spy via IntersectionObserver
   useEffect(() => {
+    if (isMobile) return;
+
     const sectionIds = resumeData.navLinks.map((l) => l.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -102,7 +115,7 @@ const PortfolioContent: React.FC = () => {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   const handleNavigate = useCallback((sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -121,31 +134,39 @@ const PortfolioContent: React.FC = () => {
         <SceneCanvas />
       </Suspense>
 
-      {/* Foreground Content */}
-      <div className="no-print relative z-10">
-        <Navbar
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
+      {/* Distinct Mobile App Experience (< 768px) vs Desktop Web Experience (>= 768px) */}
+      {isMobile ? (
+        <MobileAppShell
+          onSelectProject={(project) => setSelectedProject(project)}
+          onOpenContact={() => setContactOpen(true)}
           onOpenResume={() => setResumeOpen(true)}
         />
-
-        <main>
-          <HeroSection
-            onExploreProjects={() => handleNavigate('projects')}
-            onOpenContact={() => setContactOpen(true)}
-          />
-          <SkillsSection />
-          <ExperienceSection />
-          <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
-          <EducationFooterSection
+      ) : (
+        <div className="no-print relative z-10">
+          <Navbar
+            activeSection={activeSection}
             onNavigate={handleNavigate}
             onOpenResume={() => setResumeOpen(true)}
-            onOpenContact={() => setContactOpen(true)}
           />
-        </main>
-      </div>
 
-      {/* Interactive Modals */}
+          <main>
+            <HeroSection
+              onExploreProjects={() => handleNavigate('projects')}
+              onOpenContact={() => setContactOpen(true)}
+            />
+            <SkillsSection />
+            <ExperienceSection />
+            <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+            <EducationFooterSection
+              onNavigate={handleNavigate}
+              onOpenResume={() => setResumeOpen(true)}
+              onOpenContact={() => setContactOpen(true)}
+            />
+          </main>
+        </div>
+      )}
+
+      {/* Interactive Modals (Centered Dialogs on Desktop, Native Bottom Sheets on Mobile) */}
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <ProjectModal
         project={selectedProject}

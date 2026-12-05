@@ -87,7 +87,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
       <AnimatePresence>
         {open && (
           <div
-            className="no-print fixed inset-0 z-[90] flex items-center justify-center p-4"
+            className="no-print fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="resume-modal-title"
@@ -101,12 +101,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+              initial={{ opacity: 0, y: 56, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 56, scale: 0.98 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="safe-bottom relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-b-0 border-white/15 bg-[#0D1117]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:rounded-2xl sm:border-b"
             >
+              <div className="flex justify-center pt-2.5 sm:hidden">
+                <div className="h-1 w-10 rounded-full bg-white/20" />
+              </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-6 py-4">
                 <div className="flex items-center gap-2.5">
                   <div className="rounded-lg bg-[#38BDF8]/15 p-2 text-[#38BDF8]">
