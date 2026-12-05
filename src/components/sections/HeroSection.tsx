@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { resumeData } from '../../data/resumeData';
+import { TiltCard } from '../ui/TiltCard';
 import { useToast } from '../ui/ToastProvider';
 
 interface HeroSectionProps {
@@ -43,8 +44,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreProjects, onO
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8"
           >
-            {/* Live status pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#0D1117]/80 px-3.5 py-1.5 backdrop-blur-md">
+            {/* Mobile / Tablet Compact Portrait Card */}
+            <div className="mb-6 flex items-center gap-4 lg:hidden">
+              <div className="relative h-20 w-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#38BDF8] via-indigo-400 to-[#EF4444] p-[2px] shadow-[0_0_28px_-6px_rgba(56,189,248,0.65)] sm:h-24 sm:w-24">
+                <div className="h-full w-full overflow-hidden rounded-[14px] bg-[#0D1117]">
+                  <img
+                    src={resumeData.personal.photo}
+                    alt={resumeData.personal.name}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#05070A] bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#0D1117]/80 px-3.5 py-1.5 backdrop-blur-md">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#38BDF8]" />
+                </span>
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-slate-200 sm:text-[11px]">
+                  {resumeData.personal.availability}
+                </span>
+              </div>
+            </div>
+
+            {/* Live status pill (Desktop) */}
+            <div className="hidden items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#0D1117]/80 px-3.5 py-1.5 backdrop-blur-md lg:inline-flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#38BDF8]" />
@@ -159,21 +183,55 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreProjects, onO
             </div>
           </motion.div>
 
-          {/* Right column deliberately kept open to showcase the interactive 3D Holographic Code Core */}
-          <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:justify-end lg:self-end">
+          {/* Right column: Holographic 3D-Tilt Portrait Showcase floating over the 3D Core */}
+          <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:justify-center">
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.45, duration: 0.6 }}
-              className="rounded-2xl border border-white/[0.08] bg-[#0D1117]/60 px-4 py-3 backdrop-blur-md"
+              initial={{ opacity: 0, x: 24, scale: 0.95 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-[320px]"
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] text-slate-300">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
-                <span>INTERACTIVE 3D CORE</span>
+              {/* Ambient dual-tone rim aura */}
+              <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#38BDF8]/25 via-transparent to-[#EF4444]/25 blur-2xl" />
+
+              <TiltCard accent="cyan" maxTilt={7} className="p-3">
+                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#05070A]">
+                  {/* Cyber HUD corner accents */}
+                  <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3.5 w-3.5 border-l-2 border-t-2 border-[#38BDF8]/80" />
+                  <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3.5 w-3.5 border-r-2 border-t-2 border-[#EF4444]/80" />
+                  <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 h-3.5 w-3.5 border-b-2 border-l-2 border-[#EF4444]/80" />
+                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 h-3.5 w-3.5 border-b-2 border-r-2 border-[#38BDF8]/80" />
+
+                  <img
+                    src={resumeData.personal.photo}
+                    alt={resumeData.personal.name}
+                    className="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+
+                  {/* Subtle bottom obsidian gradient fade for caption legibility */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#05070A] via-[#05070A]/65 to-transparent" />
+
+                  <div className="absolute inset-x-3 bottom-3 z-20 rounded-lg border border-white/10 bg-[#0D1117]/80 px-3 py-2 backdrop-blur-md">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-display text-sm font-bold text-white">
+                        {resumeData.personal.shortName}
+                      </p>
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#38BDF8]">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#38BDF8]" />
+                        ONLINE
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+                      React.js • TypeScript • Pune, IN
+                    </p>
+                  </div>
+                </div>
+              </TiltCard>
+
+              <div className="mt-3 flex items-center justify-end gap-2 pr-1 font-mono text-[10px] text-slate-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+                <span>Move cursor &amp; scroll to orbit 3D core</span>
               </div>
-              <p className="mt-1 font-mono text-[10px] text-slate-400">
-                Move cursor &amp; scroll to orbit &amp; shift lighting
-              </p>
             </motion.div>
           </div>
         </div>

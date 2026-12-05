@@ -1,3 +1,5 @@
+import profilePhoto from '../assets/profile.jpg';
+
 export interface SkillCategory {
   id: string;
   title: string;
@@ -54,6 +56,7 @@ export const resumeData = {
     name: 'SIDDHESH SHASHIKANT GOPHANE',
     shortName: 'Siddhesh Gophane',
     initials: 'SG',
+    photo: profilePhoto,
     headline: 'Frontend / React.js Developer | Associate Software Developer',
     location: 'Pune, Maharashtra, India',
     phone: '+91 7448260255',

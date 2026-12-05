@@ -73,20 +73,29 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
 
             <div className="p-6 sm:p-7">
               <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
-                    <Sparkles className="h-3 w-3" />
-                    Direct Channel
-                  </span>
-                  <h3
-                    id="contact-modal-title"
-                    className="mt-2.5 font-display text-2xl font-bold text-white"
-                  >
-                    Let&apos;s Build Something Impactful
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-400">
-                    Reach out directly via email or phone, or compose a quick note below.
-                  </p>
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-1 hidden h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#38BDF8]/40 bg-[#05070A] p-[1.5px] sm:block">
+                    <img
+                      src={resumeData.personal.photo}
+                      alt={resumeData.personal.shortName}
+                      className="h-full w-full rounded-[10px] object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                      <Sparkles className="h-3 w-3" />
+                      Direct Channel
+                    </span>
+                    <h3
+                      id="contact-modal-title"
+                      className="mt-2 font-display text-2xl font-bold text-white"
+                    >
+                      Let&apos;s Build Something Impactful
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-400">
+                      Reach out directly via email or phone, or compose a quick note below.
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"

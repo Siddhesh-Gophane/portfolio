@@ -47,9 +47,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onOpe
           onClick={() => handleLinkClick('about')}
           className="group flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#0D1117] font-display text-sm font-bold text-white shadow-[0_0_20px_-6px_rgba(56,189,248,0.65)] transition-transform duration-300 group-hover:scale-105">
-            <span className="text-gradient-accent">{resumeData.personal.initials}</span>
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#38BDF8]/45 bg-[#0D1117] p-[1.5px] shadow-[0_0_20px_-6px_rgba(56,189,248,0.65)] transition-transform duration-300 group-hover:scale-105">
+            <img
+              src={resumeData.personal.photo}
+              alt={resumeData.personal.shortName}
+              className="h-full w-full rounded-[10px] object-cover object-top"
+            />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#05070A] bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
           </div>
           <div className="hidden sm:block">
             <p className="font-display text-sm font-semibold tracking-tight text-white">

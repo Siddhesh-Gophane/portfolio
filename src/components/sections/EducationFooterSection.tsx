@@ -156,8 +156,12 @@ export const EducationFooterSection: React.FC<EducationFooterSectionProps> = ({
             {/* Brand & Pitch */}
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#0D1117] font-display text-sm font-bold">
-                  <span className="text-gradient-accent">{resumeData.personal.initials}</span>
+                <div className="h-11 w-11 overflow-hidden rounded-xl border border-[#38BDF8]/40 bg-[#0D1117] p-[1.5px] shadow-[0_0_18px_-6px_rgba(56,189,248,0.6)]">
+                  <img
+                    src={resumeData.personal.photo}
+                    alt={resumeData.personal.shortName}
+                    className="h-full w-full rounded-[10px] object-cover object-top"
+                  />
                 </div>
                 <div>
                   <p className="font-display text-base font-bold text-white">
